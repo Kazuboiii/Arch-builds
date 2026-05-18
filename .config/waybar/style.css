@@ -1,0 +1,388 @@
+/* =============================================
+   WAYBAR STYLE — Tokyo Night
+   Matches the config.jsonc above
+   ============================================= */
+
+/* * {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", monospace;
+    font-family: "JetBrainsMono Nerd Font";       
+    font-family: "JetBrains Mono Nerd Font";      
+    font-family: "JetBrainsMonoNL Nerd Font";    
+    font-family: "Hack Nerd Font";              
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+} */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+/* ── Bar background ── */
+window#waybar {
+    background-color: rgba(0, 0, 0, 0);
+    color: white;
+    border-radius: 14px;
+    border: 1px solid rgba(86, 95, 137, 0.35);
+}
+
+/* ── Section spacing ── */
+.modules-left   { margin: 3px 4px 3px 8px; }
+.modules-center { margin: 3px 4px; }
+.modules-right  { margin: 3px 8px 3px 4px; }
+
+/* ─────────────────────────────────────────────
+   WORKSPACES
+───────────────────────────────────────────── */
+#workspaces {
+    background: rgba(26, 27, 38, 0.7);
+    border-radius: 10px;
+    padding: 2px 6px;
+    margin: 4px 4px;
+}
+
+#workspaces button {
+    padding: 2px 10px;
+    color: #565f89;
+    border-radius: 8px;
+    background: transparent;
+    transition: all 0.2s ease;
+    font-size: 12px;
+}
+
+#workspaces button:hover {
+    background: rgba(122, 162, 247, 0.1);
+    color: #a9b1d6;
+}
+
+#workspaces button.active {
+    background: rgba(122, 162, 247, 0.2);
+    color: #7aa2f7;
+    font-weight: bold;
+    padding: 2px 14px;
+}
+
+#workspaces button.urgent {
+    background: rgba(247, 118, 142, 0.2);
+    color: #f7768e;
+    animation: blink-urgent 1s steps(2) infinite;
+}
+
+#workspaces button.persistent {
+    color: #3b4261;
+}
+
+/* ─────────────────────────────────────────────
+   ACTIVE WINDOW
+───────────────────────────────────────────── */
+#window {
+    background: rgba(26, 27, 38, 0.7);
+    color: #a9b1d6;
+    border-radius: 10px;
+    padding: 4px 14px;
+    margin: 4px 4px;
+    font-style: italic;
+}
+
+window#waybar.empty #window {
+    /* hide when no window is focused */
+    background: transparent;
+    color: transparent;
+    border-color: transparent;
+    padding: 0;
+}
+
+/* ─────────────────────────────────────────────
+   MPRIS — Now Playing
+───────────────────────────────────────────── */
+#mpris {
+    background: rgba(26, 27, 38, 0.7);
+    color: #9ece6a;
+    border-radius: 10px;
+    padding: 4px 14px;
+    margin: 4px 4px;
+}
+
+#mpris.playing {
+    color: #9ece6a;
+    border-bottom: 2px solid rgba(158, 206, 106, 0.4);
+}
+
+#mpris.paused {
+    color: #565f89;
+}
+
+#mpris.stopped {
+    /* hidden when nothing plays */
+    padding: 0;
+    min-width: 0;
+}
+
+/* ─────────────────────────────────────────────
+   CLOCK
+───────────────────────────────────────────── */
+#clock {
+    background: rgba(26, 27, 38, 0.7);
+    color: #7aa2f7;
+    border-radius: 10px;
+    padding: 4px 14px;
+    margin: 4px 4px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ─────────────────────────────────────────────
+   BATTERY
+───────────────────────────────────────────── */
+#battery {
+    background: rgba(26, 27, 38, 0.7);
+    color: #9ece6a;
+    border-radius: 10px;
+    padding: 4px 12px;
+    margin: 4px 2px;
+}
+
+#battery.good {
+    color: #9ece6a;
+}
+
+#battery.charging {
+    color: #73daca;
+}
+
+#battery.plugged {
+    color: #73daca;
+}
+
+#battery.warning:not(.charging) {
+    color: #e0af68;
+}
+
+#battery.critical:not(.charging) {
+    color: #f7768e;
+    animation: blink-critical 0.6s steps(2) infinite;
+}
+
+/* ─────────────────────────────────────────────
+   POWER PROFILES
+───────────────────────────────────────────── */
+#power-profiles-daemon {
+    background: rgba(26, 27, 38, 0.7);
+    border-radius: 10px;
+    padding: 4px 12px;
+    margin: 4px 2px;
+}
+
+#power-profiles-daemon.performance {
+    color: #f7768e;
+}
+
+#power-profiles-daemon.balanced {
+    color: #7aa2f7;
+}
+
+#power-profiles-daemon.power-saver {
+    color: #9ece6a;
+}
+
+/* ─────────────────────────────────────────────
+   AUDIO
+───────────────────────────────────────────── */
+#pulseaudio {
+    background: rgba(26, 27, 38, 0.7);
+    color: #ff9e64;
+    border-radius: 10px;
+    padding: 4px 12px;
+    margin: 4px 2px;
+}
+
+#pulseaudio.muted {
+    color: #565f89;
+}
+
+#pulseaudio.bluetooth {
+    color: #2ac3de;
+}
+
+/* ─────────────────────────────────────────────
+   QUICK LAUNCH
+───────────────────────────────────────────── */
+#custom-quicklaunch {
+    background: rgba(122, 162, 247, 0.12);
+    color: #7aa2f7;
+    border-radius: 10px;
+    padding: 4px 14px;
+    margin: 4px 2px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+#custom-quicklaunch:hover {
+    background: rgba(122, 162, 247, 0.28);
+    color: #ffffff;
+    padding: 4px 18px;    /* slight grow on hover */
+}
+
+/* ─────────────────────────────────────────────
+   TRAY
+───────────────────────────────────────────── */
+#tray {
+    background: rgba(26, 27, 38, 0.7);
+    border-radius: 10px;
+    padding: 4px 10px;
+    margin: 4px 2px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(247, 118, 142, 0.15);
+    border-radius: 6px;
+}
+
+/* ─────────────────────────────────────────────
+   SUBMAP & SCRATCHPAD
+───────────────────────────────────────────── */
+#submap {
+    background: rgba(224, 175, 104, 0.15);
+    color: #e0af68;
+    border-radius: 10px;
+    padding: 4px 12px;
+    margin: 4px 2px;
+    font-style: italic;
+}
+
+#scratchpad {
+    background: rgba(26, 27, 38, 0.7);
+    color: #bb9af7;
+    border-radius: 10px;
+    padding: 4px 12px;
+    margin: 4px 2px;
+}
+
+#scratchpad.empty {
+    /* hide when scratchpad is empty */
+    padding: 0;
+    min-width: 0;
+    background: transparent;
+}
+
+/* ─────────────────────────────────────────────
+   POWER BUTTON
+───────────────────────────────────────────── */
+#custom-power {
+    background: rgba(247, 118, 142, 0.12);
+    color: #f7768e;
+    border-radius: 10px;
+    padding: 4px 13px;
+    margin: 4px 2px 4px 2px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+#custom-power:hover {
+    background: rgba(247, 118, 142, 0.28);
+}
+
+/* Power menu dropdown */
+#custom-power menu {
+    background-color: #1a1b26;
+    border: 1px solid #3b4261;
+    border-radius: 10px;
+    padding: 4px;
+    color: #c0caf5;
+}
+
+#custom-power menuitem {
+    padding: 7px 18px;
+    border-radius: 7px;
+    transition: background 0.15s ease;
+}
+
+#custom-power menuitem:hover {
+    background: rgba(247, 118, 142, 0.15);
+    color: #f7768e;
+}
+
+/* ─────────────────────────────────────────────
+   TOOLTIPS
+───────────────────────────────────────────── */
+tooltip {
+    background-color: #1a1b26;
+    border: 1px solid #3b4261;
+    border-radius: 10px;
+    color: #c0caf5;
+    padding: 4px;
+}
+
+tooltip label {
+    padding: 4px 8px;
+    color: #c0caf5;
+}
+
+/* Add to your ~/.config/waybar/style.css */
+
+#bluetooth {
+    color: #cdd6f4;
+    background: transparent;
+    padding: 0 10px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+#bluetooth:hover {
+    background: rgba(137, 180, 250, 0.15);
+    color: #89b4fa;
+}
+
+/* Bluetooth is ON and connected */
+#bluetooth.connected {
+    color: #89b4fa;
+}
+
+/* Bluetooth is ON but nothing connected */
+#bluetooth.on {
+    color: #cdd6f4;
+}
+
+/* Bluetooth is OFF */
+#bluetooth.off {
+    color: #585b70;
+}
+
+/* Bluetooth is scanning */
+#bluetooth.discovering {
+    color: #f9e2af;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 1.0; }
+    to   { opacity: 0.4; }
+}
+
+/* ─────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────── */
+@keyframes blink-critical {
+    to {
+        color: #1a1b26;
+        background-color: #f7768e;
+    }
+}
+
+@keyframes blink-urgent {
+    to {
+        color: #1a1b26;
+        background-color: #f7768e;
+    }
+}

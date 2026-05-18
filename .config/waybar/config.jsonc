@@ -1,0 +1,253 @@
+// -*- mode: jsonc -*-
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 4,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    // ─── Layout ───────────────────────────────────────────
+    "modules-left": [
+        "hyprland/submap",
+        "hyprland/scratchpad",
+        "hyprland/window",
+        "mpris"
+    ],
+    
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+
+    "modules-right": [
+        "custom/brightness",
+        "bluetooth",
+        "pulseaudio",
+        "power-profiles-daemon",
+        "battery",
+        "clock",
+        "custom/quicklaunch",
+        "tray",
+        "custom/power"
+    ],
+
+    // ─── Workspaces ───────────────────────────────────────
+    "hyprland/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": false,
+        "warp-on-scroll": true,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "urgent": "",
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "*": 5   // always show 5 workspaces
+        }
+    },
+
+    // ─── Active Window (clean, short, with icon) ──────────
+    "hyprland/window": {
+        "format": "  {title}",       // generic window icon + title
+        "max-length": 35,              // cut off long titles
+        "ellipsis": "…",
+        "separate-outputs": true,
+        "rewrite": {
+            // Strip common clutter from window titles
+            "(.*) — Mozilla Firefox": "󰈹 $1",
+            "(.*) - Brave": "󰖟 $1",
+            "(.*) - Chromium": " $1",
+            "(.*)Visual Studio Code": "󰨞 Code",
+            "(.*)Code - OSS": "󰨞 Code",
+            "Alacritty": " Terminal",
+            "kitty": " Terminal",
+            "foot": " Terminal",
+            "Nautilus": "󰉋 Files",
+            "thunar": "󰉋 Files",
+            "discord": "󰙯 Discord",
+            "Spotify": " Spotify",
+            "Spotify Premium": " Spotify"
+        }
+    },
+
+    // ─── Submap (Hyprland keybind modes) ──────────────────
+    "hyprland/submap": {
+        "format": "  {}",
+        "max-length": 20,
+        "tooltip": false
+    },
+
+    // ─── Scratchpad (window counter) ──────────────────────
+    "hyprland/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["", ""],
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}"
+    },
+
+    // ─── MPRIS — what you're watching/listening to ────────
+    // Works with Spotify, YouTube (Firefox/Chrome), VLC, etc.
+    "mpris": {
+        "format": "{player_icon}  {title}",
+        "format-paused": "{player_icon}  {title}",
+        "format-stopped": "",
+        "player-icons": {
+            "default":  "▶",
+            "spotify":  "",
+            "firefox":  "󰈹",
+            "chromium": "",
+            "brave":    "󰖟",
+            "vlc":      "󰕼",
+            "mpv":      ""
+        },
+        "status-icons": {
+            "paused": "",
+            "playing": "",
+            "stopped": ""
+        },
+        "max-length": 35,
+        "ellipsis": "…",
+        "interval": 1,
+        "ignored-players": [],
+        "tooltip": true
+    },
+
+    // ─── Clock ────────────────────────────────────────────
+    "clock": {
+        "timezone": "Asia/Kathmandu",
+        "format": " {:%H:%M}",
+        "format-alt": "  {:%a, %d %b %Y}",
+        "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+        "interval": 60
+    },
+
+    // ─── Battery ──────────────────────────────────────────
+    "battery": {
+    "states": {
+        "good": 95,
+        "warning": 30,
+        "critical": 15
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-plugged":  "󰚥  {capacity}%",
+    "format-full":     "󰁹  Full",
+    "format-good":     "󰂁  {capacity}%",
+    "format-warning":  "󰁼  {capacity}%",
+    "format-critical": "󰁺  {capacity}%",
+    "format-alt":      "{icon}  {time}",
+    "format-icons":    ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format":  "{timeTo}\nPower draw: {power}W",
+    "interval": 30
+       },
+
+    // ─── Power Profiles Daemon ────────────────────────────
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default":      "",
+            "performance":  "",
+            "balanced":     "",
+            "power-saver":  ""
+        }
+    },
+
+    // ─── Audio ────────────────────────────────────────────
+"pulseaudio": {
+    "scroll-step": 5,
+    "format": "{icon}  {volume}%  {format_source}",
+    "format-bluetooth": "󰂰  {volume}%  {format_source}",
+    "format-bluetooth-muted": "󰂲  muted  {format_source}",
+    "format-muted": "󰝟  muted  {format_source}",
+    "format-source": "󰍬  {volume}%",        // mic shows ONLY when active/recording
+    "format-source-muted": "",               // completely hidden when mic is muted
+    "format-icons": {
+        "headphone":  "󰋋",
+        "hands-free": "󰋎",
+        "headset":    "󰋎",
+        "phone":      "󰏲",
+        "portable":   "󰏲",
+        "car":        "󰄋",
+        "default":    ["󰕿", "󰖀", "󰕾"]      // low, mid, high volume
+    },
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "tooltip-format": "{desc}\nVolume: {volume}%"
+},
+
+    // ─── Quick Launch ─────────────────────────────────────
+    // Click to open app launcher (rofi/wofi)
+    // Right-click to open file manager
+    // Scroll up/down to switch between common apps
+"custom/quicklaunch": {
+    "format": "󰣆",
+    "tooltip": true,
+    "tooltip-format": "󰣆  App Launcher\n󰉋  File Manager\n  Scratchpad",
+    "on-click": "rofi -show drun",
+    "on-click-right": "dolphin",
+    "on-click-middle": "hyprctl dispatch togglespecialworkspace",
+    "on-scroll-up": "rofi -show window",         // scroll up = switch open windows
+    "on-scroll-down": "rofi -show run"           // scroll down = run a command
+},
+
+    // ─── Tray ─────────────────────────────────────────────
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8,
+        "show-passive-items": true
+    },
+
+    // ─── Power Menu ───────────────────────────────────────
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "$HOME/.config/waybar/power_menu.xml",
+        "menu-actions": {
+            "shutdown": "systemctl poweroff",
+            "reboot": "systemctl reboot",
+            "suspend": "systemctl suspend",
+            "hibernate": "systemctl hibernate",
+            "logout": "hyprctl dispatch exit"
+        }
+    },
+
+    //─── Brightness ───────────────────────────────────────
+    "custom/brightness":{
+        "format": "☀ {}%",
+        "exec": "~/.config/waybar/scripts/brightness.sh",
+        "on-scroll-up": "~/.config/waybar/scripts/brightness.sh up",
+        "on-scroll-down": "~/.config/waybar/scripts/brightness.sh down",
+        "on-click": "~/.config/waybar/scripts/brightness.sh set 100",
+        "on-click-right": "~/.config/waybar/scripts/brightness.sh set 0",
+        "tooltip-format": "Brightness\nScroll: adjust\nLeft click: 100%\nRight click: 0%"
+    },
+     
+    "bluetooth": {
+        "format": "󰂯 {status}",
+        "format-disabled": "󰂲 off",
+        "format-off": "󰂲 off",
+        "format-on": " 󰂯 on",
+        "format-connected": "󰂱 {device_alias}",
+        "format-connected-battery": "󰂱 {device_alias} 󰥉{device_battery_percentage}%",
+        "tooltip-format": "󰂯 {controller_alias}  {controller_address}",
+        "tooltip-format-connected": "{controller_alias}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "󰂱 {device_alias}  {device_address}",
+        "tooltip-format-enumerate-connected-battery": "󰂱 {device_alias}  {device_address}  󰥉{device_battery_percentage}%",
+        "on-click": "~/.config/waybar/scripts/bt-picker.sh",
+        "on-click-right": "bzmenu"
+    }
+}
